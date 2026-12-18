@@ -70,6 +70,22 @@
 
     <ul id="result"></ul>-----------------------------------------------------------------
 
+<button onclick="testNewSounds()">新しい音声のテスト</button>
+
+<script>
+function testNewSounds() {
+    ["sound22", "sound23", "sound24"].forEach(id => {
+        const audio = document.getElementById(id);
+
+        console.log(id, audio?.currentSrc, audio?.readyState, audio?.error);
+
+        audio.play().catch(error => {
+            console.error(id + " 再生失敗:", error);
+        });
+    });
+}
+</script>
+    
     <script src="script.js"></script>
 </body>
 </html>
