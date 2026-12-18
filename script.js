@@ -117,6 +117,7 @@ const menu_alcohol = [
  
 // 全アイテム共通の音声候補
 // HTML側に <audio id="sound1" src="..."> ... <audio id="sound14" src="..."> を用意すること
+
 const ALL_SOUNDS = [
   "sound1",
   "sound2",
@@ -131,61 +132,60 @@ const ALL_SOUNDS = [
   "sound12",
   "sound13",
   "sound14",
-  "sound15",
   "sound16",
   "sound17",
   "sound18",
   "sound19",
   "sound20",
-  "sound21",
-  "sound22"
-  // 増やしたい場合はここに追加
+  "sound21"
 ];
+
  
 // -------------------------------------------------------
 // 特殊アイテムの設定テーブル
 // soundIds: 再生候補のaudio要素IDの配列。出るたびにランダムで1つ選ばれる。
 // 新しい特殊アイテムを追加する場合はここに1行追加するだけでOK
 // -------------------------------------------------------
+
 const ITEM_STYLES = [
   {
-    match:    "メガ豪快",
-    cls:      "mega",
-    soundIds: ALL_SOUNDS,
-    volume:   1.0,
-    loop:     true,
+    match: "メガ豪快",
+    cls: "mega",
+    soundIds: ["sound24"],
+    volume: 1.0,
   },
   {
-    match:    "プレミアム豪快",
-    cls:      "premium",
-    soundIds: ALL_SOUNDS,
-    volume:   1.0,
+    match: "プレミアム豪快",
+    cls: "premium",
+    soundIds: ["sound22"],
+    volume: 1.0,
   },
   {
-    match:    "ミックスジュース",
-    cls:      "mixjuice",
-    soundIds: "sound3",
-    volume:   1.0,
+    match: "松竹梅 豪快 純米酒＜カップ酒＞",
+    cls: "normal",
+    soundIds: ["sound23"],
+    volume: 1.0,
   },
   {
-    match:    "松竹梅 豪快 純米酒＜カップ酒＞",
-    cls:      "normal",
+    match: "黒霧島（芋）",
+    cls: "kirishima",
     soundIds: ALL_SOUNDS,
-    volume:   1.0,
+    volume: 1.0,
   },
   {
-    match:    "黒霧島（芋）",
-    cls:      "kirishima",
+    match: "大隅（麦）",
+    cls: "kirishima",
     soundIds: ALL_SOUNDS,
-    volume:   1.0,
+    volume: 1.0,
   },
   {
-    match:    "大隅（麦）",
-    cls:      "kirishima",
-    soundIds: ALL_SOUNDS,
-    volume:   1.0,
+  match: "ミックスジュース",
+  cls: "mixjuice",
+  soundIds: ["sound3"],
+  volume: 1.0,
   },
 ];
+
  
 // ボタンを押した回数
 let pushed = 0;
