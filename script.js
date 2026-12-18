@@ -207,32 +207,41 @@ function pickRandom(arr) {
 /**
  * アイテム名に応じてliにクラスを付与し、ランダムに選んだサウンドを再生する
  */
+
 function applyItemStyle(li, item) {
   for (const s of ITEM_STYLES) {
     if (!item.includes(s.match)) continue;
- 
+
     li.classList.add(s.cls);
- 
-    // soundIds配列からランダムに1つ選んで再生
+
     const soundId = pickRandom(s.soundIds);
-    const sound   = document.getElementById(soundId);
- 
-    // audio要素が見つからない場合はスキップ（エラーを出さない）
+    const sound = document.getElementById(soundId);
+
     if (!sound) {
-      console.warn(`audio要素が見つかりません: #${soundId}`);
+      console.error(`audio要素が見つかりません: #${soundId}`);
       break;
     }
- 
-    sound.volume      = s.volume;
+
+    // 再生前にリセット
+    sound.pause();
     sound.currentTime = 0;
-    sound.play();
- 
+    sound.volume = s.volume;
+
+    sound.play().catch(error => {
+      console.error(`音声再生失敗: ${soundId}`, error);
+    });
+
     if (s.loop) {
-      sound.addEventListener("ended", () => sound.play(), { once: true });
+      sound.addEventListener("ended", () => {
+        sound.currentTime = 0;
+        sound.play();
+      }, { once: true });
     }
+
     break;
   }
 }
+
  
 /**
  * アイテム名からli要素を生成して返す
