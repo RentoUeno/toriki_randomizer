@@ -152,24 +152,6 @@ const ALL_SOUNDS = [
 
 const ITEM_STYLES = [
   {
-    match: "メガ豪快",
-    cls: "mega",
-    soundIds: ["sound24"],
-    volume: 1.0,
-  },
-  {
-    match: "プレミアム豪快",
-    cls: "premium",
-    soundIds: ["sound22"],
-    volume: 1.0,
-  },
-  {
-    match: "松竹梅 豪快 純米酒＜カップ酒＞",
-    cls: "normal",
-    soundIds: ["sound23"],
-    volume: 1.0,
-  },
-  {
     match: "黒霧島（芋）",
     cls: "kirishima",
     soundIds: ALL_SOUNDS,
@@ -209,36 +191,62 @@ function pickRandom(arr) {
  */
 
 function applyItemStyle(li, item) {
+
+  // メガ豪快
+  if (item.includes("メガ豪快")) {
+    li.classList.add("mega");
+    playSound("sound24");
+    return;
+  }
+
+  // プレミアム豪快
+  if (item.includes("プレミアム豪快")) {
+    li.classList.add("premium");
+    playSound("sound22");
+    return;
+  }
+
+  // 通常豪快
+  if (item.includes("松竹梅 豪快")) {
+    li.classList.add("normal");
+    playSound("sound23");
+    return;
+  }
+
+  // その他の特殊アイテム
   for (const s of ITEM_STYLES) {
     if (!item.includes(s.match)) continue;
 
     li.classList.add(s.cls);
 
     const soundId = pickRandom(s.soundIds);
-    const sound = document.getElementById(soundId);
-
-    if (!sound) {
-      console.error(`audio要素が見つかりません: #${soundId}`);
-      break;
-    }
-
-    // 再生前にリセット
-    sound.pause();
-    sound.currentTime = 0;
-    sound.volume = s.volume;
-
-    sound.play().catch(error => {
-      console.error(`音声再生失敗: ${soundId}`, error);
-    });
-
-    if (s.loop) {
-      sound.addEventListener("ended", () => {
-        sound.currentTime = 0;
-        sound.play();
-      }, { once: true });
-    }
-
+    playSound(soundId, s.volume, s.loop);
     break;
+  }
+}
+
+// 音声再生専用関数
+function playSound(soundId, volume = 1.0, loop = false) {
+  const sound = document.getElementById(soundId);
+
+  if (!sound) {
+    console.error("音声が見つかりません:", soundId);
+    return;
+  }
+
+  sound.pause();
+  sound.currentTime = 0;
+  sound.volume = volume;
+
+  sound.play().catch(error => {
+    console.error("音声再生エラー:", soundId, error);
+  });
+
+  if (loop) {
+    sound.addEventListener("ended", () => {
+      sound.currentTime = 0;
+      sound.play();
+    }, { once: true });
   }
 }
 
